@@ -41,7 +41,7 @@ export async function requireAuth() {
 
 export async function requireAdmin(): Promise<Profile> {
   const profile = await requireProfile();
-  if (!profile.isAdmin) redirect("/app/dashboard");
+  if (!profile.isAdmin) redirect("/app/dashboard?notice=admin-only");
   return profile;
 }
 

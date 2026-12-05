@@ -11,6 +11,7 @@ import {
   HeartHandshake,
   Home,
   MessageCircle,
+  ShieldAlert,
   Sparkles,
 } from "lucide-react";
 
@@ -30,8 +31,13 @@ import { requireProfile } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
-export default async function DashboardPage() {
+export default async function DashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ notice?: string }>;
+}) {
   const profile = await requireProfile();
+  const { notice } = await searchParams;
 
   const [stats, matches, likes, conversations, allowance] = await Promise.all([
     getDashboardStats(profile.id),
@@ -63,6 +69,19 @@ export default async function DashboardPage() {
           </Button>
         }
       />
+
+      {notice === "admin-only" && (
+        <div className="flex items-start gap-3 rounded-2xl border border-border bg-brand-soft/60 p-4">
+          <ShieldAlert className="mt-0.5 size-4 shrink-0 text-primary" />
+          <div className="space-y-1">
+            <p className="text-[12.5px] font-semibold">Admin access required.</p>
+            <p className="text-[11.5px] text-muted-foreground">
+              Your account is a member account, so the admin dashboard isn&apos;t available. Ask an
+              existing admin to grant you access from Admin → Users.
+            </p>
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard
